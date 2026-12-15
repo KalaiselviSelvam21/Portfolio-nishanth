@@ -1,0 +1,1830 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nishanth S — AI &amp; Data Science Portfolio</title>
+<meta name="description" content="Portfolio of Nishanth S, AI &amp; Data Science graduate: Python, Machine Learning, Deep Learning (CNN), Computer Vision, and Web Development.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+:root {
+  --bg: #080d1a;
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-strong: rgba(255, 255, 255, 0.09);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-highlight: rgba(255, 255, 255, 0.24);
+  --glass-shadow: 0 16px 40px rgba(2, 6, 23, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --line: rgba(255, 255, 255, 0.1);
+  --accent: #38bdf8;
+  --accent-2: #818cf8;
+  --mint: #2dd4bf;
+  --grad: linear-gradient(135deg, #2dd4bf 0%, #38bdf8 50%, #818cf8 100%);
+  --grad-text: linear-gradient(100deg, #5eead4 0%, #38bdf8 50%, #a5b4fc 100%);
+  --nav-bg: rgba(8, 13, 26, 0.55);
+  --orb-1: rgba(45, 212, 191, 0.24);
+  --orb-2: rgba(99, 102, 241, 0.28);
+  --orb-3: rgba(56, 189, 248, 0.2);
+  --head: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+  --body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #e9f0fb;
+  --glass: rgba(255, 255, 255, 0.52);
+  --glass-strong: rgba(255, 255, 255, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-highlight: rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 16px 40px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  --ink: #0f172a;
+  --muted: #475569;
+  --line: rgba(15, 23, 42, 0.09);
+  --accent: #0284c7;
+  --accent-2: #4f46e5;
+  --mint: #0d9488;
+  --grad: linear-gradient(135deg, #0d9488 0%, #0284c7 50%, #4f46e5 100%);
+  --grad-text: linear-gradient(100deg, #0f766e 0%, #0369a1 50%, #4338ca 100%);
+  --nav-bg: rgba(233, 240, 251, 0.58);
+  --orb-1: rgba(45, 212, 191, 0.35);
+  --orb-2: rgba(129, 140, 248, 0.34);
+  --orb-3: rgba(56, 189, 248, 0.32);
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: auto;
+  scroll-padding-top: 84px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3 { font-family: var(--head); margin: 0; line-height: 1.12; }
+p { margin: 0; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Ambient Aurora Glassmorphism Backdrop (No Cubes) */
+.aurora-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(105px);
+  opacity: 0.9;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.orb.a {
+  width: 520px;
+  height: 520px;
+  top: -120px;
+  left: -90px;
+  background: var(--orb-1);
+}
+.orb.b {
+  width: 580px;
+  height: 580px;
+  top: 18%;
+  right: -140px;
+  background: var(--orb-2);
+  animation-delay: -6s;
+}
+.orb.c {
+  width: 460px;
+  height: 460px;
+  bottom: -120px;
+  left: 28%;
+  background: var(--orb-3);
+  animation-delay: -11s;
+}
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, -30px) scale(1.08); }
+}
+
+/* Preloader */
+#preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  transition: opacity 0.5s ease, visibility 0.5s ease;
+}
+#preloader.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader-glass {
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-highlight);
+  backdrop-filter: blur(20px);
+  box-shadow: var(--glass-shadow);
+  display: grid;
+  place-items: center;
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1.5rem;
+  background-image: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: pulseGlass 1.6s ease-in-out infinite;
+}
+@keyframes pulseGlass {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+.loader-text {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* Navbar */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--glass-border);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 68px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.brand {
+  font-family: var(--head);
+  font-weight: 700;
+  font-size: 1.12rem;
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+}
+.nav-links a {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  padding: 6px 15px;
+  border-radius: 999px;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.nav-links a:hover { color: var(--ink); }
+.nav-links a.active {
+  color: #fff;
+  background: var(--grad);
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
+}
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  backdrop-filter: blur(16px);
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+.theme-toggle:hover {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.theme-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 8px var(--mint);
+}
+:root[data-theme="light"] .theme-dot {
+  background: #f59e0b;
+  box-shadow: 0 0 8px #f59e0b;
+}
+
+.menu-btn {
+  display: none;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+/* Main */
+main { position: relative; z-index: 1; }
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Glass Surface Base */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 26px;
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.glass-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.12), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+.glass-card:hover::before { opacity: 1; }
+.glass-card:hover {
+  border-color: var(--glass-highlight);
+}
+
+/* Hero */
+.hero {
+  min-height: calc(100vh - 68px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 0 28px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 48px;
+  align-items: center;
+}
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.status-pill .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.85); }
+}
+
+.hero-title {
+  margin-top: 22px;
+  font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.hero-title .grad {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.typing-line {
+  display: block;
+  min-height: 1.15em;
+}
+.cursor {
+  display: inline-block;
+  width: 3px;
+  height: 0.88em;
+  background: var(--accent);
+  margin-left: 4px;
+  vertical-align: middle;
+  animation: blink 0.9s steps(1) infinite;
+}
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.hero-sub {
+  margin-top: 18px;
+  font-family: var(--mono);
+  font-size: 0.95rem;
+  color: var(--accent);
+}
+.hero-desc {
+  margin-top: 10px;
+  font-size: 1.02rem;
+  color: var(--muted);
+  max-width: 52ch;
+}
+
+.hero-cta {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 24px;
+  border-radius: 14px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn-primary {
+  background: var(--grad);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 10px 26px rgba(56, 189, 248, 0.28);
+}
+.btn-secondary {
+  background: var(--glass-strong);
+  box-shadow: var(--glass-shadow);
+}
+.btn-secondary:hover { border-color: var(--glass-highlight); }
+
+.hero-contact {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.82rem;
+}
+.icon-link {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  display: inline-grid;
+  place-items: center;
+  transition: border-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+.icon-link:hover {
+  border-color: var(--accent);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: color 0.2s ease;
+}
+.contact-chip:hover { color: var(--ink); }
+
+/* Glass Showcase Card */
+.showcase-card {
+  position: relative;
+  border-radius: 28px;
+  padding: 24px;
+  min-height: 440px;
+  background: var(--glass);
+  border: 1px solid var(--glass-highlight);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+.showcase-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.mini-code {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  line-height: 1.55;
+  color: var(--muted);
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  backdrop-filter: blur(14px);
+}
+.mini-code .kw { color: var(--accent-2); font-weight: 600; }
+.mini-code .fn { color: var(--accent); font-weight: 500; }
+.mini-code .cm { color: var(--muted); opacity: 0.8; }
+
+.role-badge {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  color: var(--accent);
+  text-align: right;
+  backdrop-filter: blur(14px);
+}
+
+.showcase-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px 0;
+}
+.avatar-ring {
+  position: relative;
+  width: 214px;
+  height: 214px;
+  border-radius: 50%;
+  padding: 4px;
+  background: var(--grad);
+  box-shadow: 0 12px 38px rgba(56, 189, 248, 0.32);
+  display: grid;
+  place-items: center;
+}
+.avatar-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 35% 30%, rgba(56, 189, 248, 0.16), transparent 72%);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.avatar-emoji {
+  font-size: 6.2rem;
+  line-height: 1;
+  user-select: none;
+}
+
+.float-orb {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-highlight);
+  backdrop-filter: blur(16px);
+  box-shadow: var(--glass-shadow);
+  display: grid;
+  place-items: center;
+  font-size: 1.3rem;
+  animation: floatY 4.5s ease-in-out infinite;
+}
+.float-orb.o1 { top: 8px; right: 18px; animation-delay: 0s; }
+.float-orb.o2 { top: 70px; right: -4px; animation-delay: 0.9s; }
+.float-orb.o3 { bottom: 62px; right: 6px; animation-delay: 1.8s; }
+.float-orb.o4 { bottom: 14px; left: 16px; animation-delay: 2.5s; }
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.showcase-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.stack-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stack-pills span {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+}
+.ops-list {
+  display: flex;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  color: var(--mint);
+}
+
+.scroll-cue {
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.scroll-line {
+  width: 1px;
+  height: 28px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+}
+
+/* Sections */
+.section {
+  padding: 76px 0;
+  border-top: 1px solid var(--line);
+}
+.sec-head { margin-bottom: 34px; }
+.sec-kicker {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.sec-title {
+  font-size: clamp(1.75rem, 3.4vw, 2.45rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.sec-title span {
+  background: var(--grad-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* About Section (Reference Layout) */
+.sec-head.center {
+  text-align: center;
+  margin-bottom: 42px;
+}
+.about-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+  gap: 36px;
+  align-items: start;
+}
+.about-photo-wrap {
+  display: grid;
+  gap: 14px;
+}
+.about-photo-card {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 26px;
+  padding: 3px;
+  background: var(--grad);
+  box-shadow: 0 20px 48px rgba(56, 189, 248, 0.2);
+}
+.about-photo-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 23px;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 50% 38%, rgba(56, 189, 248, 0.2), rgba(129, 140, 248, 0.1) 55%, transparent 80%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.about-photo-emoji {
+  font-size: 7.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 12px 24px rgba(56, 189, 248, 0.3));
+  user-select: none;
+}
+.about-photo-caption {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(20px);
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+.about-photo-caption span.spark {
+  color: var(--accent);
+  font-size: 1rem;
+  flex: none;
+}
+
+.about-intro {
+  color: var(--muted);
+  font-size: 1.02rem;
+  line-height: 1.7;
+  margin-bottom: 22px;
+}
+.about-intro strong { color: var(--ink); }
+
+.focus-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.focus-card {
+  padding: 18px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.focus-card:hover {
+  transform: translateY(-2px);
+}
+.focus-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--grad);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 16px rgba(56, 189, 248, 0.25);
+  margin-bottom: 4px;
+}
+.focus-card h3 {
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+.focus-card p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.exp-timeline-title {
+  font-family: var(--head);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.exp-timeline {
+  position: relative;
+  padding-left: 22px;
+  display: grid;
+  gap: 18px;
+}
+.exp-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 8px;
+  bottom: 8px;
+  width: 1.5px;
+  background: var(--line);
+}
+.exp-node {
+  position: relative;
+}
+.exp-node::before {
+  content: "";
+  position: absolute;
+  left: -21px;
+  top: 6px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+.exp-year {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--accent);
+  margin-bottom: 2px;
+}
+.exp-role {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.exp-role span {
+  font-weight: 400;
+  color: var(--muted);
+}
+.exp-desc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  font-size: 0.82rem;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  color: var(--ink);
+}
+
+/* Projects */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.filter-btn {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass);
+  backdrop-filter: blur(14px);
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  transition: all 0.2s ease;
+}
+.filter-btn:hover { color: var(--ink); border-color: var(--accent); }
+.filter-btn.active {
+  color: #fff;
+  background: var(--grad);
+  border-color: transparent;
+}
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.project-card:hover { transform: translateY(-4px); }
+.project-card.hidden { display: none; }
+
+.tag {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  color: var(--mint);
+}
+.project-card h3 { font-size: 1.24rem; }
+.bullet-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 9px;
+}
+.bullet-list li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.94rem;
+}
+.bullet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--grad);
+}
+.tech-row {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+/* Resume Sheet */
+.resume-sheet {
+  padding: 36px;
+}
+.rs-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.rs-id {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.rs-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--grad);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.3);
+  flex: none;
+}
+.rs-id h3 { font-size: 1.45rem; }
+.rs-id p { color: var(--muted); font-size: 0.92rem; margin-top: 3px; }
+
+.rs-meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+.rs-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--ink);
+}
+.rs-pill svg { color: var(--accent); flex: none; }
+
+.rs-block {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+.rs-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-family: var(--head);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 14px;
+}
+.rs-summary {
+  color: var(--muted);
+  font-size: 0.96rem;
+  max-width: 82ch;
+}
+.rs-skill-group { margin-top: 12px; }
+.rs-skill-group:first-of-type { margin-top: 0; }
+.rs-skill-lbl {
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.rs-exp-item + .rs-exp-item { margin-top: 22px; }
+.rs-exp-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 16px;
+  margin-bottom: 8px;
+}
+.rs-exp-title { font-size: 1rem; font-weight: 600; color: var(--ink); }
+.rs-exp-title span { font-weight: 400; color: var(--muted); }
+.rs-exp-date { font-family: var(--mono); font-size: 0.8rem; color: var(--muted); }
+
+.rs-proj-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.rs-subcard {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--glass-strong);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.rs-subcard h4 { font-family: var(--head); font-size: 0.98rem; margin: 0; }
+.rs-subcard p { font-size: 0.86rem; color: var(--muted); }
+.rs-subcard .tech {
+  margin-top: auto;
+  padding-top: 4px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--accent);
+}
+
+.rs-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.rs-edu-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.rs-edu-row strong { font-size: 0.94rem; }
+.rs-edu-row span { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.rs-edu-sub { font-size: 0.86rem; color: var(--muted); margin-top: -6px; margin-bottom: 10px; }
+
+@media (max-width: 780px) {
+  .resume-sheet { padding: 22px; }
+  .rs-proj-grid, .rs-two-col { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Contact */
+#contact {
+  min-height: calc(100vh - 160px);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+.contact-list { display: grid; gap: 12px; }
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 18px;
+  border-radius: 18px;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(18px);
+}
+.contact-item .lbl {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  display: block;
+}
+.contact-item .val {
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  word-break: break-all;
+}
+.copy-btn {
+  padding: 6px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-strong);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+.copy-btn:hover { border-color: var(--accent); }
+
+.contact-form { display: grid; gap: 14px; }
+.field label {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.field input, .field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-strong);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 0.95rem;
+}
+.field input:focus, .field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0 40px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in { opacity: 1; transform: translateY(0); }
+
+@media (max-width: 960px) {
+  .hero-grid, .about-layout, .contact-grid, .projects-grid, .edu-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 16px;
+    right: 16px;
+    border-radius: 20px;
+    background: var(--nav-bg);
+    backdrop-filter: blur(24px);
+    padding: 12px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .nav-links.open { display: flex; }
+  .menu-btn { display: inline-flex; }
+  .focus-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print {
+  #preloader, .aurora-bg, .navbar, .scroll-cue, .hero-cta, .contact-form, .copy-btn { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .glass-card, .showcase-card { border: 1px solid #ccc !important; box-shadow: none !important; backdrop-filter: none !important; }
+}
+</style>
+</head>
+<body>
+<div id="preloader" aria-hidden="true">
+  <div class="loader-glass">N</div>
+  <div class="loader-text">Initializing Portfolio...</div>
+</div>
+
+<!-- Soft Ambient Aurora Backdrop -->
+<div class="aurora-bg" aria-hidden="true">
+  <div class="orb a"></div>
+  <div class="orb b"></div>
+  <div class="orb c"></div>
+</div>
+
+<!-- Navbar -->
+<header class="navbar">
+  <div class="nav-inner">
+    <a class="brand" href="#home">Nishanth S</a>
+    <nav class="nav-links" id="nav-links" aria-label="Primary navigation">
+      <a href="#home" class="active">Home</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#resume">Resume</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px;">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">
+        <span class="theme-dot"></span>
+        <span id="theme-label">DARK</span>
+      </button>
+      <button class="menu-btn" id="menu-btn" type="button" aria-label="Toggle menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero wrap" id="home" style="border-top:none;">
+    <div class="hero-grid">
+      <div>
+        <div class="status-pill">
+          <span class="dot"></span>
+          <span>Available for AI &amp; Data opportunities</span>
+        </div>
+
+        <h1 class="hero-title">
+          Hi, I'm<br>
+          <span class="grad">Nishanth S</span><br>
+          <span class="typing-line">I build <span class="grad" id="typed-text">AI Systems</span><span class="cursor"></span></span>
+        </h1>
+
+        <p class="hero-sub">// Founder of RGI · AI &amp; Data Science | ML &amp; Vision Builder</p>
+        <p class="hero-desc">
+          Founder of <strong>Rohini Global Innovations (RGI)</strong> — building quality digital tech solutions alongside intelligent data pipelines, CNN medical imaging models, and real-time computer vision tools.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#projects">View Projects →</a>
+          <a class="btn btn-secondary" href="#resume">View &amp; Print Resume</a>
+        </div>
+
+        <div class="hero-contact">
+          <a class="icon-link" href="https://www.linkedin.com/in/nishanth-ssn/" target="_blank" rel="noopener noreferrer" title="LinkedIn" aria-label="LinkedIn">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a class="icon-link" href="#projects" title="Projects" aria-label="Projects">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </a>
+          <a class="icon-link" href="#resume" title="Resume" aria-label="Resume">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </a>
+          <a class="contact-chip" href="mailto:nishanthsenthil2004@gmail.com">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            nishanthsenthil2004@gmail.com
+          </a>
+          <a class="contact-chip" href="tel:+919092028536">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            +91-9092028536
+          </a>
+        </div>
+      </div>
+
+      <!-- Frosted Glass Showcase Card -->
+      <div class="showcase-card">
+        <div class="showcase-top">
+          <div class="mini-code">
+            <span class="kw">import</span> cv2, sklearn<br>
+            <span class="kw">class</span> <span class="fn">FutureAI</span>:<br>
+            &nbsp;&nbsp;<span class="cm"># Build the future</span><br>
+            &nbsp;&nbsp;mode = <span class="fn">"vision + ml"</span>
+          </div>
+          <div class="role-badge">FOUNDER · RGI<br>AI &amp; DATA</div>
+        </div>
+
+        <div class="showcase-center">
+          <div class="avatar-ring">
+            <div class="avatar-inner">
+              <!-- PHOTO PLACEHOLDER: Replace the emoji span below with <img src="nishanth.jpg" alt="Nishanth S" style="width:100%;height:100%;object-fit:cover;"> when photo is ready -->
+              <span class="avatar-emoji" role="img" aria-label="Developer avatar">🧑‍💻</span>
+            </div>
+          </div>
+
+          <div class="float-orb o1" title="AI &amp; ML">🤖</div>
+          <div class="float-orb o2" title="Deep Learning">🧠</div>
+          <div class="float-orb o3" title="Computer Vision">👁️</div>
+          <div class="float-orb o4" title="Data Analytics">📊</div>
+        </div>
+
+        <div class="showcase-bottom">
+          <div class="stack-pills">
+            <span>Python</span>
+            <span>OpenCV</span>
+            <span>CNN</span>
+            <span>Pandas</span>
+            <span>Scikit-learn</span>
+          </div>
+          <div class="ops-list">
+            <span>TRAIN</span>
+            <span>ANALYZE</span>
+            <span>DEPLOY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scroll-cue">
+      <span>scroll</span>
+      <span class="scroll-line"></span>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="section wrap reveal" id="about">
+    <div class="sec-head center">
+      <div class="sec-kicker">ABOUT</div>
+      <h2 class="sec-title">The dev behind the <span>models &amp; RGI</span></h2>
+    </div>
+
+    <div class="about-layout">
+      <!-- Left: Portrait Card + Caption -->
+      <div class="about-photo-wrap">
+        <div class="about-photo-card">
+          <div class="about-photo-inner">
+            <!-- PHOTO PLACEHOLDER: Replace the emoji below with <img src="nishanth.jpg" alt="Nishanth S" style="width:100%;height:100%;object-fit:cover;"> when photo is ready -->
+            <span class="about-photo-emoji" role="img" aria-label="Nishanth S avatar">🧑‍💻</span>
+          </div>
+        </div>
+        <div class="about-photo-caption">
+          <span class="spark">✦</span>
+          <span>Founder of RGI · AI &amp; Data Science · Shipped ML, Vision &amp; Web Apps</span>
+        </div>
+      </div>
+
+      <!-- Right: Bio + 4 Focus Cards + Experience Timeline -->
+      <div>
+        <p class="about-intro">
+          I'm <strong>Nishanth S</strong>, <strong>Founder of Rohini Global Innovations (RGI)</strong> and an <strong>AI &amp; Data Science graduate</strong> from Chennai. From building CNN medical imaging models and real-time computer vision tools to leading RGI's web engineering, I love turning raw data and ideas into products people actually use.
+        </p>
+
+        <div class="focus-grid">
+          <div class="glass-card focus-card">
+            <div class="focus-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 0-4 4v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-2V6a4 4 0 0 0-4-4Z"/></svg>
+            </div>
+            <h3>AI &amp; Machine Learning</h3>
+            <p>Python, Scikit-learn, CNN, Predictive Analytics &amp; Model Evaluation</p>
+          </div>
+
+          <div class="glass-card focus-card">
+            <div class="focus-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Computer Vision</h3>
+            <p>OpenCV, Image Processing, Live Camera &amp; Object Detection</p>
+          </div>
+
+          <div class="glass-card focus-card">
+            <div class="focus-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </div>
+            <h3>Data Analytics</h3>
+            <p>Pandas, NumPy, Matplotlib, Cleaning &amp; Preprocessing</p>
+          </div>
+
+          <div class="glass-card focus-card">
+            <div class="focus-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            </div>
+            <h3>Web &amp; RGI Solutions</h3>
+            <p>HTML, CSS, JavaScript, MySQL, MongoDB, Vercel &amp; Render</p>
+          </div>
+        </div>
+
+        <div class="exp-timeline-title">Experience timeline</div>
+        <div class="exp-timeline">
+          <div class="exp-node">
+            <div class="exp-year">Present</div>
+            <div class="exp-role">Founder <span>· Rohini Global Innovations (RGI)</span></div>
+            <div class="exp-desc">Delivering high-converting digital tech solutions &amp; scalable web platforms.</div>
+          </div>
+          <div class="exp-node">
+            <div class="exp-year">Jul 2026 – Nov 2026</div>
+            <div class="exp-role">Data Analytics Intern <span>· SolidPro Engineering Support Pvt Ltd.</span></div>
+            <div class="exp-desc">Python data processing, preprocessing, ML &amp; Computer Vision apps.</div>
+          </div>
+          <div class="exp-node">
+            <div class="exp-year">Jan 2026 – May 2026</div>
+            <div class="exp-role">Micro Degree in AI <span>· Imagecon Academy, Salem</span></div>
+            <div class="exp-desc">Python, Machine Learning, Data Science &amp; Predictive Analytics.</div>
+          </div>
+          <div class="exp-node">
+            <div class="exp-year">2022 – 2026</div>
+            <div class="exp-role">B.Tech AI &amp; Data Science <span>· Ganesh College of Engineering</span></div>
+            <div class="exp-desc">CGPA 6.56 · Core foundation in AI, data systems &amp; software engineering.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects -->
+  <section class="section wrap reveal" id="projects">
+    <div class="sec-head">
+      <div class="sec-kicker">// 02. Featured Work</div>
+      <h2 class="sec-title">Things I've <span>Built</span></h2>
+    </div>
+
+    <div class="filter-bar" role="tablist" aria-label="Filter projects">
+      <button class="filter-btn active" type="button" data-filter="all">All Projects</button>
+      <button class="filter-btn" type="button" data-filter="ai">AI &amp; Vision</button>
+      <button class="filter-btn" type="button" data-filter="web">Web Apps</button>
+    </div>
+
+    <div class="projects-grid">
+      <article class="glass-card project-card" data-cat="ai">
+        <span class="tag">Computer Vision</span>
+        <h3>FlexGrasp: Object Detection Application</h3>
+        <ul class="bullet-list">
+          <li>Python application for rubber band detection and automated image analysis.</li>
+          <li>Image processing pipeline to identify objects from both static images and live camera input.</li>
+          <li>Combined offline image-based and real-time detection in one unified tool.</li>
+        </ul>
+        <div class="tech-row">
+          <span>Python</span><span>OpenCV</span><span>Computer Vision</span>
+        </div>
+      </article>
+
+      <article class="glass-card project-card" data-cat="ai">
+        <span class="tag">Deep Learning</span>
+        <h3>Ischemic Stroke Detection System</h3>
+        <ul class="bullet-list">
+          <li>Python medical image classification model built for stroke prediction.</li>
+          <li>Applied image preprocessing, normalization, and model evaluation workflows.</li>
+          <li>Trained and evaluated Convolutional Neural Networks (CNN) on medical imaging datasets.</li>
+        </ul>
+        <div class="tech-row">
+          <span>Python</span><span>CNN</span><span>Machine Learning</span>
+        </div>
+      </article>
+
+      <article class="glass-card project-card" data-cat="web">
+        <span class="tag">Web Application</span>
+        <h3>Staff Allocation Web Application</h3>
+        <ul class="bullet-list">
+          <li>Web-based application designed to manage and organize staff allocation workflows.</li>
+          <li>Built responsive layouts with interactive scheduling features in JavaScript.</li>
+          <li>Simplified resource allocation and team management with dynamic UI updates.</li>
+        </ul>
+        <div class="tech-row">
+          <span>HTML</span><span>CSS</span><span>JavaScript</span>
+        </div>
+      </article>
+
+      <article class="glass-card project-card" data-cat="web">
+        <span class="tag">Client Work</span>
+        <h3>Freelance Web Development Project</h3>
+        <ul class="bullet-list">
+          <li>Professional business website engineered to match client requirements.</li>
+          <li>Responsive multi-device layouts and clean, user-friendly navigation.</li>
+          <li>Deployed on Vercel for fast, reliable public access.</li>
+        </ul>
+        <div class="tech-row">
+          <span>Web Technologies</span><span>Responsive UI</span><span>Vercel</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Resume -->
+  <section class="section wrap reveal" id="resume">
+    <div class="sec-head">
+      <div class="sec-kicker">// 03. Curriculum Vitae</div>
+      <h2 class="sec-title">Interactive <span>Resume</span></h2>
+    </div>
+
+    <div class="glass-card resume-sheet">
+      <!-- Header -->
+      <div class="rs-top">
+        <div class="rs-id">
+          <div class="rs-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </div>
+          <div>
+            <h3>Nishanth S</h3>
+            <p>Founder of RGI · AI &amp; Data Science · Python &amp; Computer Vision</p>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="button" onclick="window.print()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download PDF
+        </button>
+      </div>
+
+      <!-- Contact Pills -->
+      <div class="rs-meta-grid">
+        <a class="rs-pill" href="mailto:nishanthsenthil2004@gmail.com">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+          nishanthsenthil2004@gmail.com
+        </a>
+        <a class="rs-pill" href="tel:+919092028536">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +91-9092028536
+        </a>
+        <a class="rs-pill" href="https://www.linkedin.com/in/nishanth-ssn/" target="_blank" rel="noopener noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          /in/nishanth-ssn
+        </a>
+        <span class="rs-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+          Founder · Rohini Global Innovations (RGI)
+        </span>
+        <span class="rs-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Chennai, India · Open to relocate
+        </span>
+      </div>
+
+      <!-- Summary -->
+      <div class="rs-block">
+        <div class="rs-heading">Summary</div>
+        <p class="rs-summary">
+          Founder of Rohini Global Innovations (RGI) and AI &amp; Data Science graduate specializing in Python data pipelines, Machine Learning, CNN-based medical image classification, and real-time Computer Vision. Experienced in building and deploying scalable web applications and digital tech solutions with clean, maintainable code.
+        </p>
+      </div>
+
+      <!-- Skills -->
+      <div class="rs-block">
+        <div class="rs-heading">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          Skills
+        </div>
+        <div class="rs-skill-group">
+          <div class="rs-skill-lbl">Languages</div>
+          <div class="chips"><span class="chip">Python</span><span class="chip">R</span><span class="chip">JavaScript</span><span class="chip">HTML</span><span class="chip">CSS</span></div>
+        </div>
+        <div class="rs-skill-group">
+          <div class="rs-skill-lbl">AI, ML &amp; Computer Vision</div>
+          <div class="chips"><span class="chip">Machine Learning</span><span class="chip">CNN</span><span class="chip">Computer Vision</span><span class="chip">Image Processing</span><span class="chip">OpenCV</span></div>
+        </div>
+        <div class="rs-skill-group">
+          <div class="rs-skill-lbl">Data &amp; Libraries</div>
+          <div class="chips"><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">Scikit-learn</span><span class="chip">Matplotlib</span><span class="chip">Data Preprocessing</span></div>
+        </div>
+        <div class="rs-skill-group">
+          <div class="rs-skill-lbl">Databases &amp; Deployment</div>
+          <div class="chips"><span class="chip">MySQL</span><span class="chip">SQLite</span><span class="chip">MongoDB</span><span class="chip">Vercel</span><span class="chip">Render</span><span class="chip">Hostinger</span></div>
+        </div>
+        <div class="rs-skill-group">
+          <div class="rs-skill-lbl">Tools</div>
+          <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">Visual Studio Code</span><span class="chip">Jupyter Notebook</span></div>
+        </div>
+      </div>
+
+      <!-- Work Experience -->
+      <div class="rs-block">
+        <div class="rs-heading">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="14" x="2" y="7" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Work Experience
+        </div>
+
+        <div class="rs-exp-item">
+          <div class="rs-exp-head">
+            <div class="rs-exp-title">Founder <span>— Rohini Global Innovations (RGI)</span></div>
+            <div class="rs-exp-date">Present</div>
+          </div>
+          <ul class="bullet-list">
+            <li>Founded and lead RGI, delivering quality technology and high-converting digital presences for growing businesses.</li>
+            <li>Drive transparent engineering with maintainable, tested, high-performance code and 100% client ownership.</li>
+          </ul>
+        </div>
+
+        <div class="rs-exp-item">
+          <div class="rs-exp-head">
+            <div class="rs-exp-title">Data Analytics Intern <span>— SolidPro Engineering Support Pvt Ltd.</span></div>
+            <div class="rs-exp-date">Jul 2026 – Nov 2026</div>
+          </div>
+          <ul class="bullet-list">
+            <li>Performed Python-based data processing, preprocessing, analysis, and automation tasks across projects.</li>
+            <li>Worked with Machine Learning and Computer Vision concepts and contributed to web apps using HTML, CSS, and JavaScript.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="rs-block">
+        <div class="rs-heading">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/></svg>
+          Projects
+        </div>
+        <div class="rs-proj-grid">
+          <div class="rs-subcard">
+            <h4>FlexGrasp: Object Detection Application</h4>
+            <p>Python application combining static image and live camera rubber band detection.</p>
+            <div class="tech">Python · OpenCV · Computer Vision</div>
+          </div>
+          <div class="rs-subcard">
+            <h4>Ischemic Stroke Detection System</h4>
+            <p>CNN medical image classification model with preprocessing and evaluation workflows.</p>
+            <div class="tech">Python · CNN · Machine Learning</div>
+          </div>
+          <div class="rs-subcard">
+            <h4>Staff Allocation Web Application</h4>
+            <p>Responsive web application for dynamic staff scheduling and resource management.</p>
+            <div class="tech">HTML · CSS · JavaScript</div>
+          </div>
+          <div class="rs-subcard">
+            <h4>Freelance Web Development Project</h4>
+            <p>Responsive business website built to client specs and deployed on Vercel.</p>
+            <div class="tech">Web Technologies · Vercel</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Training & Education -->
+      <div class="rs-block rs-two-col">
+        <div>
+          <div class="rs-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+            Training &amp; Coursework
+          </div>
+          <div class="rs-edu-row">
+            <strong>Micro Degree in Artificial Intelligence</strong>
+            <span>Jan 2026 – May 2026</span>
+          </div>
+          <div class="rs-edu-sub">Imagecon Academy, Salem</div>
+          <ul class="bullet-list">
+            <li>Python, Machine Learning, Data Science, Predictive Analytics, and model visualization projects.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div class="rs-heading">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            Education
+          </div>
+          <div class="rs-edu-row">
+            <strong>B.Tech, AI &amp; Data Science</strong>
+            <span>2022 – 2026</span>
+          </div>
+          <div class="rs-edu-sub">Ganesh College of Engineering, Salem · CGPA 6.56</div>
+
+          <div class="rs-edu-row" style="margin-top:14px;">
+            <strong>Higher Secondary Education</strong>
+            <span>2021 – 2022</span>
+          </div>
+          <div class="rs-edu-sub">Government Higher Secondary School, Veppur · 65%</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="section wrap reveal" id="contact">
+    <div class="sec-head">
+      <div class="sec-kicker">// 04. Get In Touch</div>
+      <h2 class="sec-title">Let's build <span>together</span></h2>
+    </div>
+
+    <div class="contact-grid">
+      <div class="contact-list">
+        <div class="contact-item">
+          <div>
+            <span class="lbl">Email</span>
+            <span class="val" id="v-email">nishanthsenthil2004@gmail.com</span>
+          </div>
+          <button class="copy-btn" type="button" data-copy="nishanthsenthil2004@gmail.com">Copy</button>
+        </div>
+        <div class="contact-item">
+          <div>
+            <span class="lbl">Phone</span>
+            <span class="val" id="v-phone">+91-9092028536</span>
+          </div>
+          <button class="copy-btn" type="button" data-copy="+91-9092028536">Copy</button>
+        </div>
+        <div class="contact-item">
+          <div>
+            <span class="lbl">LinkedIn</span>
+            <a class="val" href="https://www.linkedin.com/in/nishanth-ssn/" target="_blank" rel="noopener noreferrer">linkedin.com/in/nishanth-ssn</a>
+          </div>
+          <a class="copy-btn" href="https://www.linkedin.com/in/nishanth-ssn/" target="_blank" rel="noopener noreferrer">Open ↗</a>
+        </div>
+        <div class="contact-item">
+          <div>
+            <span class="lbl">Location</span>
+            <span class="val">Chennai, India</span>
+          </div>
+          <span class="date-pill">Open to Relocate</span>
+        </div>
+      </div>
+
+      <form class="glass-card contact-form" id="contact-form">
+        <div class="field">
+          <label for="c-name">Your Name</label>
+          <input id="c-name" type="text" placeholder="Recruiter / Client Name" required>
+        </div>
+        <div class="field">
+          <label for="c-msg">Message</label>
+          <textarea id="c-msg" rows="3" placeholder="Hi Nishanth, let's discuss an AI/ML role or project..." required></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Send via Email →</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span>© 2026 Nishanth S · All rights reserved</span>
+  <span>Founder of RGI · AI &amp; Data Science · Python · Computer Vision</span>
+</footer>
+
+<script>
+(function () {
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var pre = document.getElementById('preloader');
+      if (pre) pre.classList.add('done');
+    }, 550);
+  });
+
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('theme-toggle');
+  var themeLabel = document.getElementById('theme-label');
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    themeLabel.textContent = theme.toUpperCase();
+    try { localStorage.setItem('nishanth_theme', theme); } catch (e) {}
+  }
+
+  try {
+    var saved = localStorage.getItem('nishanth_theme');
+    if (saved === 'light' || saved === 'dark') applyTheme(saved);
+  } catch (e) {}
+
+  themeBtn.addEventListener('click', function () {
+    var current = root.getAttribute('data-theme') || 'dark';
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  var menuBtn = document.getElementById('menu-btn');
+  var navLinks = document.getElementById('nav-links');
+  var links = Array.prototype.slice.call(navLinks.querySelectorAll('a'));
+
+  menuBtn.addEventListener('click', function () {
+    navLinks.classList.toggle('open');
+  });
+  links.forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'auto', block: 'start' });
+        links.forEach(function (item) { item.classList.remove('active'); });
+        a.classList.add('active');
+        history.replaceState(null, '', a.getAttribute('href'));
+      }
+      navLinks.classList.remove('open');
+    });
+  });
+
+  var sections = links.map(function (a) {
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+
+  window.addEventListener('scroll', function () {
+    var y = window.scrollY + 140;
+    var activeId = 'home';
+    sections.forEach(function (sec) {
+      if (sec.offsetTop <= y) activeId = sec.id;
+    });
+    links.forEach(function (a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
+    });
+  }, { passive: true });
+
+  var phrases = ['AI Systems', 'ML Models', 'Vision Apps', 'Data Pipelines'];
+  var typedEl = document.getElementById('typed-text');
+  var pIdx = 0, cIdx = phrases[0].length, deleting = true;
+
+  function tickType() {
+    var word = phrases[pIdx];
+    if (!deleting) {
+      cIdx++;
+      typedEl.textContent = word.slice(0, cIdx);
+      if (cIdx === word.length) {
+        deleting = true;
+        return setTimeout(tickType, 1800);
+      }
+      return setTimeout(tickType, 75);
+    } else {
+      cIdx--;
+      typedEl.textContent = word.slice(0, cIdx);
+      if (cIdx === 0) {
+        deleting = false;
+        pIdx = (pIdx + 1) % phrases.length;
+        return setTimeout(tickType, 320);
+      }
+      return setTimeout(tickType, 42);
+    }
+  }
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    setTimeout(tickType, 1600);
+  }
+
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          btn.textContent = 'Copied!';
+          setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+        });
+      }
+    });
+  });
+
+  document.getElementById('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = document.getElementById('c-name').value.trim();
+    var msg = document.getElementById('c-msg').value.trim();
+    var subject = encodeURIComponent('Portfolio Inquiry from ' + name);
+    var body = encodeURIComponent(msg + '\n\n— ' + name);
+    window.location.href = 'mailto:nishanthsenthil2004@gmail.com?subject=' + subject + '&body=' + body;
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var f = btn.getAttribute('data-filter');
+      document.querySelectorAll('.project-card').forEach(function (card) {
+        var match = f === 'all' || card.getAttribute('data-cat') === f;
+        card.classList.toggle('hidden', !match);
+      });
+    });
+  });
+
+  document.querySelectorAll('.glass-card').forEach(function (card) {
+    card.addEventListener('mousemove', function (e) {
+      var rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+    });
+  });
+
+  if ('IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(function (el) { obs.observe(el); });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
